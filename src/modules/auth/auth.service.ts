@@ -5,12 +5,12 @@ import { IUser } from "./auth.interface";
 
 const register = async (payLoad: IUser) => {
 
-    const { name, email, password, role } = payLoad
+    const { name, email, password, role = "attendee" } = payLoad
 
     const hashedPassword = await passwordHelpers.hashPassword(password)
 
     const result = await pool.query(`
-            INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *`, [name, email, hashedPassword, role]);
+            INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, COALESCE($4, 'attendee')) RETURNING *`, [name, email, hashedPassword, role]);
 
             delete result.rows[0].password;
 
