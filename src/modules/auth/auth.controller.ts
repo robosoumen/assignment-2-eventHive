@@ -6,36 +6,40 @@ const register: RequestHandler = async (req, res, next) => {
 
         const result = await authService.register(req.body)
 
-        res.send({
-            message: "User Register Successfully!!",
-            data: result.rows[0]
+        res.status(201).json({
+            success: true,
+            message: "User Registered successfully!!",
+            data: result.rows
         })
 
-    } catch (error: unknown) {
-        res.send({
-            message: error instanceof Error ? error.message : "Something Went Wrong",
-            data: error
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: error?.message,
+            error: error
         })
     }
 }
 
-const login : RequestHandler = async(req, res, next) => {
+const login: RequestHandler = async (req, res, next) => {
     try {
-        
-        const {email, password} = req.body;
 
-        const {user, token} = await authService.login(email, password)
+        const { email, password } = req.body;
 
-        res.send({
-            message: "User Register Successfully!!",
+        const { user, token } = await authService.login(email, password)
+
+        res.status(201).json({
+            success: true,
+            message: "Login successful!!",
             data: {
                 user, token
             }
         })
-    } catch (error: unknown) {
-        res.send({
-            message: error instanceof Error ? error.message : "Something Went Wrong",
-            data: error
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            message: error?.message,
+            error: error
         })
     }
 }

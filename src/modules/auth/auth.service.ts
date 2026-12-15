@@ -12,11 +12,17 @@ const register = async (payLoad: IUser) => {
     const result = await pool.query(`
             INSERT INTO users (name, email, password, role) VALUES ($1, $2, $3, $4) RETURNING *`, [name, email, hashedPassword, role]);
 
+            delete result.rows[0].password;
+
     return result
 }
 
 const login = async(email : string, password : string) => {
     const isUserExists = await pool.query("SELECT * FROM users WHERE email = $1",[email]);
+
+    delete isUserExists.rows[0].password
+    delete isUserExists.rows[0].created_at
+    delete isUserExists.rows[0].updated_at
 
     const user = isUserExists.rows[0];
     console.log(user)
