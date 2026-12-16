@@ -42,11 +42,11 @@ const getAllBookings = async(req:Request, res:Response) => {
 const cancelBooking:RequestHandler = async(req, res) => {
     try {
         const id = req.params.id;
-        console.log('from cancel booking', id);
+        
 
         const result = await bookingService.cancelBooking(id as string, req.body);
 
-        res.status(201).json({
+        res.status(200).json({
             success : true,
             message : "Booking Canceled successfully!!",
             data : result.rows

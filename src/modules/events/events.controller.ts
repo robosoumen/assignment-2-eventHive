@@ -19,12 +19,12 @@ const createEvents : RequestHandler = async(req, res) => {
         })
     }
 }
-const getAllBooks : RequestHandler = async(req, res) => {
+const getAllEvents : RequestHandler = async(req, res) => {
     try {
         
         const result = await eventService.getAllEvents(req.query.search as string)
 
-        res.status(201).json({
+        res.status(200).json({
             success : true,
             message : "event Retrieved successfully!!",
             data : result.rows
@@ -43,9 +43,9 @@ const getSingleEvent : RequestHandler = async(req, res) => {
         const id = req.params.id
         const result = await eventService.getSingleEvent(id as string)
 
-        res.status(201).json({
+        res.status(200).json({
             success : true,
-            message : "Single Event Retrieved successfully!!",
+            message : "Event Retrieved successfully!!",
             data : result.rows
         })
     } catch (error : any) {
@@ -63,7 +63,7 @@ const updateEvent : RequestHandler = async(req, res) => {
         
         const result = await eventService.updateEvents(id as string, req.body)
 
-        res.status(201).json({
+        res.status(200).json({
             success : true,
             message : "event Updated successfully!!",
             data : result.rows
@@ -83,7 +83,7 @@ const deleteEvent : RequestHandler = async(req, res) => {
         
         const result = await eventService.deleteEvent(id as string)
 
-        res.status(201).json({
+        res.status(200).json({
             success : true,
             message : "event deleted successfully!!",
             data : result.rows
@@ -99,7 +99,7 @@ const deleteEvent : RequestHandler = async(req, res) => {
 
 export const eventsController = {
     createEvents,
-    getAllBooks,
+    getAllEvents,
     updateEvent,
     deleteEvent,
     getSingleEvent,

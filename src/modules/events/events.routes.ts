@@ -4,10 +4,11 @@ import { authMiddleware } from "../../middleware/auth.middleware";
 
 const eventRouter = Router();
 
-eventRouter.post("/",eventsController.createEvents)
-eventRouter.get("/",authMiddleware.verifyToken,authMiddleware.authorizedRoles('organizer'),eventsController.getAllBooks)
-eventRouter.patch("/:id",eventsController.updateEvent)
-eventRouter.delete("/:id",eventsController.deleteEvent)
+eventRouter.post("/",authMiddleware.verifyToken,authMiddleware.authorizedRoles('organizer'),eventsController.createEvents)
+eventRouter.get("/",eventsController.getAllEvents)
 eventRouter.get("/:id",eventsController.getSingleEvent)
+eventRouter.patch("/:id",authMiddleware.verifyToken,authMiddleware.authorizedRoles('organizer'),eventsController.updateEvent)
+eventRouter.delete("/:id",authMiddleware.verifyToken,authMiddleware.authorizedRoles('organizer'),eventsController.deleteEvent)
+
 
 export default eventRouter;

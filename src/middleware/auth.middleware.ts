@@ -12,8 +12,6 @@ const verifyToken: RequestHandler = async (req, res, next) => {
     try {
         const decoded = jwtHelpers.verifyToken(authHeader);
 
-        console.log(decoded)
-
         req.user = decoded as JwtPayload;
 
         next();
